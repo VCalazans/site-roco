@@ -542,7 +542,7 @@
       "universal": "Compatibilidade Universal",
       "top": "Mais Vendido",
       "tres_em_um": "3 em 1",
-      "seguro": "Segurança Certificada"
+      "seguro": "Multimarcas"
     },
     "packaging": {
       "peca": "Unidade",
@@ -1261,7 +1261,7 @@
         "universal": "UNIVERSAL",
         "top": "TOP",
         "tresEmUm": "3 EM 1",
-        "seguro": "SEGURO"
+        "seguro": "MULTIMARCAS"
       },
       "form": {
         "createTitle": "Novo Produto",

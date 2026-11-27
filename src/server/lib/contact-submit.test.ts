@@ -122,9 +122,20 @@ describe("contactSchema", () => {
     it("accepts exactly 200 characters", () => {
       const result = contactSchema.safeParse({
         ...VALID_INPUT,
-        name: "A".repeat(200),
+        name: "Ana Maria Silva ".repeat(14).slice(0, 200).trim().padEnd(200, "a"),
       });
       expect(result.success).toBe(true);
+    });
+
+    it("rejects keyboard-mash names, e-mails and phones (2026-11-27)", () => {
+      for (const patch of [
+        { name: "sdfsdfs sd" },
+        { name: "Joao 123" },
+        { email: "dkfhhfjdshf@gmail.com" },
+        { phone: "(20) 99876-5432" },
+      ]) {
+        expect(contactSchema.safeParse({ ...VALID_INPUT, ...patch }).success).toBe(false);
+      }
     });
   });
 

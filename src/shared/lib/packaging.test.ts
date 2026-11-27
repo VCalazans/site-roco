@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "@/i18n/dictionaries/en.json";
 import pt from "@/i18n/dictionaries/pt.json";
-import { PACKAGING_TYPE_ORDER, describePackaging, sortPackagings } from "./packaging";
+import { PACKAGING_TYPE_ORDER, describePackaging, showsPackagingEan, sortPackagings } from "./packaging";
 
 const item = (packagingType: string, unitsPerPack: number) => ({ packagingType, unitsPerPack });
 
@@ -56,5 +56,14 @@ describe("describePackaging", () => {
 
   it("tipo desconhecido não quebra", () => {
     expect(describePackaging(item("caixa_master", 2), ptCopy).title).toBe("caixa master");
+  });
+});
+
+describe("showsPackagingEan", () => {
+  it("mostra o EAN só no blister", () => {
+    expect(showsPackagingEan("blister")).toBe(true);
+    expect(showsPackagingEan("caixa")).toBe(false);
+    expect(showsPackagingEan("peca")).toBe(false);
+    expect(showsPackagingEan("saco_plastico")).toBe(false);
   });
 });

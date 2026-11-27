@@ -497,6 +497,12 @@
 - [x] `npm run test` e `npm run test:coverage` funcionando (1744 testes em 75 arquivos; +84 sobre os 1660 da 4ª rodada) — 1761 em 77 arquivos em 2026-10-12; 1884 em 84 arquivos com a camada de segurança (2026-10-12)
 
 ## 🔄 Em Andamento
+- [ ] **Selo "Multimarcas", EAN só no blister e qualidade dos leads** (2026-11-27, Médio, não commitado/não implantado):
+      selo `seguro` vira "Multimarcas"/"Multi-brand" (só texto, enum mantido); EAN das caixas oculto no site (`showsPackagingEan`),
+      dado preservado; `src/shared/lib/lead-quality.ts` recusa nome, e-mail e telefone com cara de lixo no servidor
+      (`contactSchema`, `registerSchema`) e nos formulários. Implementado com testes (2195+ verdes), tsc e eslint ok; `next build`
+      não rodado; não testado no navegador. Pendente opcional: consultar CNPJ numa base pública (BrasilAPI) para recusar CNPJ
+      inexistente ou baixado. Heurística: não pega lixo plausível.
 - [ ] **Meta Pixel + API de Conversões** (2026-11-11, Alto, não commitado/não implantado): código pronto (Pixel no navegador,
       CAPI no `POST /api/contact`, migration 0018, CSP). Falta: token CAPI (`META_CAPI_ACCESS_TOKEN`, runtime) e ID do Pixel
       (`NEXT_PUBLIC_META_PIXEL_ID`, build-arg com rebuild) no `site-roco`; teste com `META_CAPI_TEST_EVENT_CODE` (depois remover);

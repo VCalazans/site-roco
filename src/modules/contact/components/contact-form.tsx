@@ -12,6 +12,7 @@ import {
   openLeadWhatsapp,
   type LeadWhatsappDictionary,
 } from "@/shared/lib/lead-whatsapp";
+import { isPlausiblePhoneBR, looksLikeGibberishName } from "@/shared/lib/lead-quality";
 import { formatPhoneBR, isValidPhoneBR } from "@/shared/lib/phone";
 import {
   CAPTCHA_ERROR,
@@ -179,10 +180,11 @@ export function ContactForm({
     const v = content.validation;
 
     if (!form.name.trim()) found.name = v.required;
+    else if (looksLikeGibberishName(form.name)) found.name = v.invalid;
     if (!form.email.trim()) found.email = v.required;
     else if (!emailField.safeParse(form.email.trim()).success) found.email = v.invalidEmail;
     if (!form.phone.trim()) found.phone = v.required;
-    else if (!isValidPhoneBR(form.phone)) found.phone = v.invalidPhone;
+    else if (!isValidPhoneBR(form.phone) || !isPlausiblePhoneBR(form.phone)) found.phone = v.invalidPhone;
     if (!form.cnpj.trim()) found.cnpj = v.required;
     else if (!isValidCNPJ(form.cnpj)) found.cnpj = v.invalidCnpj;
     if (!consent) found.consent = v.consentRequired;

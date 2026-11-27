@@ -13,6 +13,7 @@ import { CATALOG_PDF_FILENAME } from "@/core/config/site";
 import { contactSchema } from "@/server/lib/contact-submit";
 import { normalizeLeadOrigin, type LeadOrigin } from "@/shared/lib/lead-origin";
 import { isValidCNPJ } from "@/shared/components/contact-form/cnpj";
+import { isPlausiblePhoneBR, looksLikeGibberishName } from "@/shared/lib/lead-quality";
 import { isValidPhoneBR } from "@/shared/lib/phone";
 
 /**
@@ -100,7 +101,7 @@ export function validateCatalogForm(
 
   const name = values.name.trim();
   if (!name) errors.name = "required";
-  else if (name.length < CATALOG_NAME_MIN) errors.name = "nameTooShort";
+  else if (name.length < CATALOG_NAME_MIN || looksLikeGibberishName(name)) errors.name = "nameTooShort";
 
   const email = values.email.trim();
   if (!email) errors.email = "required";
@@ -108,7 +109,7 @@ export function validateCatalogForm(
 
   const phone = values.phone.trim();
   if (!phone) errors.phone = "required";
-  else if (!isValidPhoneBR(phone)) errors.phone = "invalidPhone";
+  else if (!isValidPhoneBR(phone) || !isPlausiblePhoneBR(phone)) errors.phone = "invalidPhone";
 
   const cnpj = values.cnpj.trim();
   if (!cnpj) errors.cnpj = "required";

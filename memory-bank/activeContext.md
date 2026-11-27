@@ -1,7 +1,9 @@
 # Active Context — ROCO
-> Atualizado: 2026-11-11
+> Atualizado: 2026-11-27
 
 ## Foco Atual
+**2026-11-27 (não commitado, não implantado)**: (1) selo "seguro" exibido como "Multimarcas" / "Multi-brand" (só texto; enum `seguro` mantido); (2) EAN exibido só na embalagem blister (`showsPackagingEan`, aplicado em `assembleProducts`); (3) filtro de qualidade dos leads (`src/shared/lib/lead-quality.ts`) no servidor (`contactSchema`, `registerSchema`) e nos formulários. Decisão em `decisionLog.md` (2026-11-27). Falta: smoke no navegador, `next build`, e avaliar consulta de CNPJ numa base pública.
+
 **2026-11-11 (não commitado, não implantado)**: Meta Pixel + API de Conversões (CAPI). O site envia Lead e Contact à Meta pelo navegador e pelo servidor, com o mesmo `event_id` (o `client_tracking_id` do lead). A venda (Purchase) vai pelo RD Station (integração nativa, configurada pela ROCO). Decisão em `decisionLog.md` (2026-11-11). Falta: token CAPI e ID do Pixel no `site-roco`, teste com `META_CAPI_TEST_EVENT_CODE`, deploy, e decisão LGPD sobre o Pixel sem consentimento.
 
 **2026-11-05 (na `main`, não implantado)**: catálogo. "Baixar Catálogo" (`#catalogo`, `/catalogo`) volta para a página própria

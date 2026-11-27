@@ -27,6 +27,17 @@ function typeRank(type: string): number {
   return index === -1 ? PACKAGING_TYPE_ORDER.length : index;
 }
 
+/**
+ * Só o blister mostra EAN (2026-11-27, pedido da ROCO): o código de barras das
+ * caixas é outro e, exibido ao lado do blister, parecia duplicado. O dado
+ * continua no banco e no portal; o site, o JSON-LD e o MCP mostram só o do blister.
+ */
+export const EAN_PACKAGING_TYPE = "blister";
+
+export function showsPackagingEan(packagingType: string): boolean {
+  return packagingType === EAN_PACKAGING_TYPE;
+}
+
 /** Ordena por tipo (`PACKAGING_TYPE_ORDER`) e, dentro do tipo, pela quantidade. Não muta a entrada. */
 export function sortPackagings<T extends PackagingLike>(packagings: readonly T[]): T[] {
   return [...packagings].sort(

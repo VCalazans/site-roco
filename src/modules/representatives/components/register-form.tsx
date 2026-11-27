@@ -9,6 +9,7 @@ import { TurnstileField } from "@/shared/components/turnstile/turnstile-field";
 import { useTurnstile } from "@/shared/components/turnstile/use-turnstile";
 import { interpolate } from "@/shared/lib/interpolate";
 import { checkPassword, PASSWORD_MIN_LENGTH, type PasswordIssue } from "@/shared/lib/password-policy";
+import { isPlausiblePhoneBR, looksLikeGibberishEmail, looksLikeGibberishName } from "@/shared/lib/lead-quality";
 import { formatPhoneBR, isValidPhoneBR } from "@/shared/lib/phone";
 import {
   CAPTCHA_ERROR,
@@ -100,11 +101,11 @@ export function RegisterForm({ content, loginHref, locale }: RegisterFormProps) 
     const v = content.validation;
 
     if (!form.name.trim()) found.name = v.required;
-    else if (!isValidPersonName(form.name)) found.name = v.invalidName;
+    else if (!isValidPersonName(form.name) || looksLikeGibberishName(form.name)) found.name = v.invalidName;
     if (!form.email.trim()) found.email = v.required;
-    else if (!EMAIL_PATTERN.test(form.email.trim())) found.email = v.invalidEmail;
+    else if (!EMAIL_PATTERN.test(form.email.trim()) || looksLikeGibberishEmail(form.email.trim())) found.email = v.invalidEmail;
     if (!form.phone.trim()) found.phone = v.required;
-    else if (!isValidPhoneBR(form.phone)) found.phone = v.invalidPhone;
+    else if (!isValidPhoneBR(form.phone) || !isPlausiblePhoneBR(form.phone)) found.phone = v.invalidPhone;
     if (!form.companyName.trim()) found.companyName = v.required;
     if (!form.cnpj.trim()) found.cnpj = v.required;
     else if (!isValidCNPJ(form.cnpj)) found.cnpj = v.invalidCnpj;

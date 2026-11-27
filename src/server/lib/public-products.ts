@@ -4,7 +4,7 @@ import { and, asc, desc, eq, exists, gt, inArray, lt, sql } from "drizzle-orm";
 import { getPublicUrl } from "@/core/storage/r2";
 import { normalizeCategorySlugs, normalizeSearchTerms } from "@/modules/products/lib/listing-filters";
 import { matchAllTerms } from "@/server/lib/sql-like";
-import { sortPackagings } from "@/shared/lib/packaging";
+import { showsPackagingEan, sortPackagings } from "@/shared/lib/packaging";
 import { db } from "@/db";
 import {
   categories,
@@ -123,7 +123,12 @@ async function assembleProducts(productRows: (typeof products.$inferSelect)[]) {
   >();
   for (const row of packagingRows) {
     const list = packagingsByProduct.get(row.productId) ?? [];
-    list.push({ packagingType: row.packagingType, unitsPerPack: row.unitsPerPack, barcodeEan13: row.barcodeEan13 });
+    list.push({
+      packagingType: row.packagingType,
+      unitsPerPack: row.unitsPerPack,
+      // EAN só do blister: o das caixas é outro código e aparecia duplicado.
+      barcodeEan13: showsPackagingEan(row.packagingType) ? row.barcodeEan13 : null,
+    });
     packagingsByProduct.set(row.productId, list);
   }
   for (const [productId, list] of packagingsByProduct) {

@@ -17,6 +17,7 @@ import {
   normalizeUtmValue,
   UTM_MAX_LENGTH,
 } from "@/shared/lib/lead-origin";
+import { isPlausiblePhoneBR, looksLikeGibberishEmail, looksLikeGibberishName } from "@/shared/lib/lead-quality";
 import { isValidPhoneBR } from "@/shared/lib/phone";
 
 /**
@@ -110,6 +111,9 @@ function utmField() {
   );
 }
 
+/** Mesmo formato de nome do pré-cadastro (`isValidPersonName`): sem dígito, `@`, `/` ou `:`. */
+const PERSON_NAME_PATTERN = /^[\p{L}\p{M}][\p{L}\p{M} '’.-]*$/u;
+
 /** Teto de itens por carrinho — limita o custo da resolução de slugs no servidor. */
 export const MAX_CART_ITEMS = 20;
 
@@ -127,14 +131,25 @@ const contactObjectSchema = z.object({
     .trim()
     .min(2)
     .max(200)
-    .refine((value) => !CONTROL_CHARS.test(value), { message: "invalid_characters" }),
-  email: z.string().trim().toLowerCase().email().max(320),
+    .refine((value) => !CONTROL_CHARS.test(value), { message: "invalid_characters" })
+    // Nome de pessoa (letras, espaço, apóstrofo, ponto, hífen) e sem cara de
+    // digitação aleatória ("sdfsdfs sd") — ver `lead-quality` (2026-11-27).
+    .refine((value) => PERSON_NAME_PATTERN.test(value), { message: "invalid_name" })
+    .refine((value) => !looksLikeGibberishName(value), { message: "invalid_name" }),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email()
+    .max(320)
+    .refine((value) => !looksLikeGibberishEmail(value), { message: "invalid_email" }),
   phone: z
     .string()
     .trim()
     .min(1)
     .max(30)
-    .refine(isValidPhoneBR, { message: "invalid_phone" }),
+    .refine(isValidPhoneBR, { message: "invalid_phone" })
+    .refine(isPlausiblePhoneBR, { message: "invalid_phone" }),
   companyName: optionalTrimmedField(200),
   cnpj: z
     .string()

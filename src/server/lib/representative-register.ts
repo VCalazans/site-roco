@@ -11,6 +11,7 @@ import { z } from "zod";
 import { locales } from "@/i18n/config";
 import { isValidCNPJ } from "@/shared/components/contact-form/cnpj";
 import { checkPassword, PASSWORD_MIN_LENGTH } from "@/shared/lib/password-policy";
+import { isPlausiblePhoneBR, looksLikeGibberishEmail, looksLikeGibberishName } from "@/shared/lib/lead-quality";
 import { isValidPhoneBR } from "@/shared/lib/phone";
 
 /** Política de senha compartilhada (`@/shared/lib/password-policy`). */
@@ -37,9 +38,26 @@ export function isValidPersonName(value: string): boolean {
 
 export const registerSchema = z
   .object({
-    name: z.string().max(400).transform(normalizePersonName).refine(isValidPersonName, { message: "invalid_name" }),
-    email: z.string().trim().toLowerCase().email().max(320),
-    phone: z.string().trim().min(1).max(30).refine(isValidPhoneBR, { message: "invalid_phone" }),
+    name: z
+      .string()
+      .max(400)
+      .transform(normalizePersonName)
+      .refine(isValidPersonName, { message: "invalid_name" })
+      .refine((value) => !looksLikeGibberishName(value), { message: "invalid_name" }),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .email()
+      .max(320)
+      .refine((value) => !looksLikeGibberishEmail(value), { message: "invalid_email" }),
+    phone: z
+      .string()
+      .trim()
+      .min(1)
+      .max(30)
+      .refine(isValidPhoneBR, { message: "invalid_phone" })
+      .refine(isPlausiblePhoneBR, { message: "invalid_phone" }),
     companyName: z.string().trim().min(2).max(200),
     cnpj: z.string().trim().min(1).max(18).refine(isValidCNPJ, { message: "invalid_cnpj" }),
     password: z.string().max(200),

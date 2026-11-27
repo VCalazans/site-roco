@@ -542,7 +542,7 @@
       "universal": "Universal Compatibility",
       "top": "Best Seller",
       "tres_em_um": "3 in 1",
-      "seguro": "Safety Certified"
+      "seguro": "Multi-brand"
     },
     "packaging": {
       "peca": "Unit",
@@ -1261,7 +1261,7 @@
         "universal": "UNIVERSAL",
         "top": "TOP",
         "tresEmUm": "3 EM 1 (3-in-1)",
-        "seguro": "SEGURO (Safety)"
+        "seguro": "MULTIMARCAS (Multi-brand)"
       },
       "form": {
         "createTitle": "New Product",
