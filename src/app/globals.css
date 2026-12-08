@@ -183,6 +183,14 @@ html {
   animation-duration: 180ms;
 }
 
+/* Header abaixo da faixa fixa do RD Station (ex.: aviso de férias). O script do
+   RD grava `top` inline no header com a altura errada e não desfaz ao fechar;
+   o `!important` da folha vence esse inline. A altura certa vem de
+   `useTopBarOffset` (src/shared/components/nav/use-top-bar-offset.ts). */
+[data-site-header] {
+  top: var(--top-bar-offset, 0px) !important;
+}
+
 /* Header ANCORADO: é o ponto fixo enquanto o conteúdo troca por baixo. */
 ::view-transition-group(site-header) {
   animation: none;

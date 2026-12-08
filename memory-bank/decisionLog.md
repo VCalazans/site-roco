@@ -2495,3 +2495,16 @@ Só no navegador: `PageView` (inclusive na troca de pathname), `ViewContent` (de
 **Alternativas**: não registradas na sessão. Próximo passo possível, não feito: consultar o CNPJ numa base pública (ex.: BrasilAPI) e recusar CNPJ inexistente ou baixado.
 **Justificativa**: pedido do stakeholder após lead lixo chegar mesmo com Turnstile.
 **Impacto**: filtro heurístico. Não detecta lixo plausível nem CNPJ válido de outra empresa. Sem migration. Verificação: tsc ok, 2195+ testes verdes, eslint nos arquivos tocados ok. `next build` não rodado; não testado no navegador.
+
+## 2026-12-07 — Header abaixo da faixa fixa do RD Station; contato pode ficar em branco
+**Decisão**: (1) A faixa de topo dos pop-ups do RD (posição "embedded_top", usada no aviso de férias coletivas) é fixa, com
+z-index 99998, e cobria o menu. O script do RD grava `top` inline no header com a altura errada (105px para uma faixa de 216px,
+medida antes de a imagem carregar) e não desfaz ao fechar, deixando o menu solto no meio da tela. Agora `useTopBarOffset`
+(`src/shared/components/nav/use-top-bar-offset.ts`, lógica pura em `src/shared/lib/top-bar-offset.ts`) mede a faixa visível
+(MutationObserver no body + ResizeObserver na faixa) e grava `--top-bar-offset` no `<html>`; a regra `[data-site-header]` do
+`globals.css` usa `top: var(--top-bar-offset) !important`, que vence o inline do RD. O painel do menu mobile soma o mesmo valor.
+Teto de 60% da altura da tela. (2) Telefone, e-mail, endereço da matriz e unidade fabril em Configurações do Site podem ficar
+vazios (vazio = some do rodapé, do Sobre e dos dados para IA); a unidade fabril só entra no JSON-LD quando cadastrada.
+**Alternativas**: pedir à ROCO para não usar faixa de topo (fica como recomendação: a arte de 216px ocupa ~23% da tela).
+**Impacto**: verificado em roco.com.br injetando a mesma regra e lógica na aba (faixa aberta: menu a 216px; fechada: menu no
+topo). Celular não testado no navegador. 2202 testes, `next build` verde.

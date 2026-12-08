@@ -159,7 +159,7 @@ export async function buildMcpTools(source: CatalogSource): Promise<McpTool[]> {
       name: "sobre_roco",
       title: "Sobre a ROCO",
       description:
-        "Dados oficiais da ROCO (Roco Indústria Metalplástica S.A.), fabricante brasileira de soluções hidrossanitárias e hidráulicas de Blumenau/Gaspar (SC): razão social, fundação, unidades, mercados, linhas de produto, certificações, contato comercial e aviso de homônimos.",
+        "Dados oficiais da ROCO (Roco Indústria Metalplástica S.A.), fabricante brasileira de soluções hidrossanitárias e hidráulicas de Blumenau (SC): razão social, fundação, unidades, mercados, linhas de produto, certificações, contato comercial e aviso de homônimos.",
       inputSchema: jsonSchemaOf(localeOnly),
       annotations: { title: "Sobre a ROCO", ...READ_ONLY },
       run: async (args) => source.company(parseArgs(localeOnly, args).idioma),

@@ -90,7 +90,8 @@ export function organizationInput(facts: SiteFacts): OrganizationInput {
     email: facts.contact.email || undefined,
     phone: facts.contact.phone || undefined,
     addressHeadquarters: facts.contact.addressHeadquarters || undefined,
-    plantName: organization.plantName,
+    // Unidade fabril só existe nos dados estruturados se estiver cadastrada.
+    plantName: facts.contact.addressPlant ? organization.plantName : undefined,
     plantDescription: facts.contact.addressPlant || undefined,
     sameAs: officialProfiles(facts.social),
     // Linhas de produto da vitrine (nomes de marketing); as categorias do ERP

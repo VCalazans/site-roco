@@ -85,13 +85,11 @@ const SOCIAL_SETTING_KEY = "social.links" as const;
 /** As chaves aceitas por `siteSettings.set` que esta tela grava. */
 type SettingWriteKey = (typeof SETTING_KEY)[SimpleFieldKey] | typeof SOCIAL_SETTING_KEY;
 
-/** Obrigatórios: o servidor recusa valor vazio (`min(1)`); as redes são opcionais. */
-const REQUIRED_FIELDS: ReadonlySet<FieldKey> = new Set([
-  "phone",
-  "email",
-  "addressMatriz",
-  "addressFilial",
-]);
+/**
+ * Nenhum campo é obrigatório: contato e endereços em branco somem do site
+ * (rodapé, Sobre, dados para IA). O servidor aceita vazio nessas chaves.
+ */
+const REQUIRED_FIELDS: ReadonlySet<FieldKey> = new Set<FieldKey>([]);
 
 type ServerState = {
   values: Record<FieldKey, string>;

@@ -29,12 +29,28 @@ import { permissionProcedure, router } from "../init";
 const SETTING_KEYS = ALL_PUBLIC_SETTING_KEYS;
 const settingKeySchema = z.enum(SETTING_KEYS);
 
-const settingValueSchema = z.object({
-  key: settingKeySchema,
-  value: z.string().trim().min(1).max(2000),
-  type: z.literal("string"),
-  description: z.string().trim().max(500).optional().nullable(),
-});
+/**
+ * Dados de contato que podem ficar em branco: vazio = o item some do rodapé,
+ * da página Sobre e dos dados para IA (ex.: tirar a unidade fabril do site).
+ */
+const CLEARABLE_SETTING_KEYS: ReadonlySet<string> = new Set([
+  SITE_SETTING_CONTACT_PHONE,
+  SITE_SETTING_CONTACT_EMAIL,
+  SITE_SETTING_CONTACT_ADDRESS_MATRIZ,
+  SITE_SETTING_CONTACT_ADDRESS_FILIAL,
+]);
+
+const settingValueSchema = z
+  .object({
+    key: settingKeySchema,
+    value: z.string().trim().max(2000),
+    type: z.literal("string"),
+    description: z.string().trim().max(500).optional().nullable(),
+  })
+  .refine((input) => input.value.length > 0 || CLEARABLE_SETTING_KEYS.has(input.key), {
+    path: ["value"],
+    message: "Valor obrigatório.",
+  });
 
 const PRESIGN_RATE_LIMIT = { windowSeconds: 5 * 60, max: 30 };
 

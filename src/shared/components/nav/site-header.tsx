@@ -14,6 +14,7 @@ import {
 import { MobileMenu } from "@/shared/components/nav/mobile-menu";
 import { NavItems } from "@/shared/components/nav/nav-items";
 import { PortalLoginLink } from "@/shared/components/nav/portal-login-link";
+import { useTopBarOffset } from "@/shared/components/nav/use-top-bar-offset";
 import { navLabelClass, type NavLink } from "@/shared/lib/nav";
 
 /**
@@ -65,6 +66,9 @@ export function SiteHeader({
   controls,
 }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  // Desce o header abaixo da faixa fixa do RD (aviso de férias etc.) — ver
+  // `src/shared/lib/top-bar-offset.ts` e a regra `[data-site-header]`.
+  useTopBarOffset();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -77,7 +81,11 @@ export function SiteHeader({
     // `viewTransitionName`: âncora das transições entre páginas — o header é o
     // ponto fixo enquanto o conteúdo troca (ver `::view-transition-*(site-header)`
     // em globals.css e a doc local do Next 16 sobre View Transitions).
-    <header className="fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: "site-header" }}>
+    <header
+      data-site-header
+      className="fixed inset-x-0 top-0 z-50"
+      style={{ viewTransitionName: "site-header" }}
+    >
       {/* Fundo translúcido em camada própria: `backdrop-filter` cria
           containing block para descendentes `fixed` — se ficasse no <header>,
           o painel/backdrop do MobileMenu (fixed) seria ancorado à faixa em vez

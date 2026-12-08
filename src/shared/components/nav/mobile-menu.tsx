@@ -31,8 +31,9 @@ type MobileMenuProps = {
  * de scroll do body enquanto aberto. Fecha em Escape, no backdrop, e ao
  * escolher qualquer item.
  *
- * `top-16 md:top-20` espelha a altura da faixa do header (h-16 / md:h-20);
- * se a altura da barra mudar lá, precisa mudar aqui junto.
+ * O `top` (4rem / md:5rem) espelha a altura da faixa do header (h-16 / md:h-20);
+ * se a altura da barra mudar lá, precisa mudar aqui junto. Soma-se
+ * `--top-bar-offset`: com a faixa do RD aberta o header desce, e o painel junto.
  */
 export function MobileMenu({
   links,
@@ -124,7 +125,7 @@ export function MobileMenu({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-16 z-40 flex max-h-[calc(100svh-4rem)] flex-col gap-1 overflow-y-auto border-b border-white/10 bg-[#05070b]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl md:top-20"
+              className="fixed inset-x-0 top-[calc(var(--top-bar-offset,0px)+4rem)] z-40 flex max-h-[calc(100svh-4rem-var(--top-bar-offset,0px))] flex-col gap-1 overflow-y-auto border-b border-white/10 bg-[#05070b]/95 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl md:top-[calc(var(--top-bar-offset,0px)+5rem)]"
             >
               {/* Busca de produtos — no mobile ela mora aqui (a barra não tem
                   espaço para mais um botão ao lado de orçamento/login/menu).

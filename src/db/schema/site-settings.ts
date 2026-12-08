@@ -52,7 +52,7 @@ export const SITE_SETTING_CONTACT_EMAIL = "contact.email";
 /** Chave canônica do endereço da matriz (Blumenau). */
 export const SITE_SETTING_CONTACT_ADDRESS_MATRIZ = "contact.address.matriz";
 
-/** Chave canônica da descrição da filial (Gaspar). */
+/** Chave canônica da descrição da unidade fabril (opcional; vazia = fora do site). */
 export const SITE_SETTING_CONTACT_ADDRESS_FILIAL = "contact.address.filial";
 
 /** Chave canônica dos links de redes sociais (JSON: { instagram?, linkedin?, youtube?, whatsapp? }). */

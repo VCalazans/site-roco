@@ -78,7 +78,7 @@
     "facade": {
       "eyebrow": "Our facilities",
       "headline": "Where everything connects",
-      "text": "From our headquarters in Blumenau to our manufacturing plant in Gaspar, Santa Catarina: our own facilities to develop, manufacture and deliver plumbing and hydraulic solutions across Brazil.",
+      "text": "From Blumenau, Santa Catarina, to the whole country: our own facilities to develop, manufacture and deliver plumbing and hydraulic solutions across Brazil.",
       "imageAlt": "Aerial view of a ROCO facility, with the warehouse bearing the brand",
       "cta": {
         "label": "About ROCO",
@@ -89,7 +89,7 @@
       "eyebrow": "ROCO",
       "headline": "Brazilian Industry in Growth",
       "paragraphs": [
-        "ROCO is a manufacturer specialized in plumbing and hydraulic solutions, serving the market since 2014. With headquarters in Blumenau and Gaspar, Santa Catarina, we invest constantly in innovation and quality to better serve our customers.",
+        "ROCO is a manufacturer specialized in plumbing and hydraulic solutions, serving the market since 2014. Headquartered in Blumenau, Santa Catarina, we invest constantly in innovation and quality to better serve our customers.",
         "Our operations span the entire national territory and exports to Paraguay and Bolivia. We combine industrial expertise with commitment to sustainability and best business practices."
       ],
       "highlights": [
@@ -98,8 +98,8 @@
           "value": "Experience and market reliability"
         },
         {
-          "label": "Blumenau and Gaspar/SC",
-          "value": "Modern facilities in Brazil"
+          "label": "Blumenau/SC",
+          "value": "Own facilities in Brazil"
         },
         {
           "label": "Great Place to Work",
@@ -1951,11 +1951,11 @@
       "blocks": {
         "contact": {
           "title": "Contact",
-          "description": "Phone and e-mail shown in the footer and in the contact buttons of the site."
+          "description": "Phone and e-mail shown in the footer and in the contact buttons of the site. Blank fields are hidden on the site."
         },
         "addresses": {
           "title": "Addresses",
-          "description": "Headquarters and factory shown in the footer."
+          "description": "Headquarters and factory shown in the footer. A blank address is hidden on the site."
         },
         "social": {
           "title": "Social networks",
@@ -1981,7 +1981,7 @@
         },
         "addressFilial": {
           "label": "Factory description",
-          "hint": "Descriptive text of the factory unit in Gaspar."
+          "hint": "Optional. Leave blank to hide the manufacturing plant on the site."
         },
         "instagram": {
           "label": "Instagram",
@@ -2354,7 +2354,7 @@
   "about": {
     "seo": {
       "title": "About ROCO — Brazilian manufacturer of plumbing and hydraulic products",
-      "description": "ROCO Indústria Metalplástica S.A. has manufactured plumbing and hydraulic solutions since 2014, with headquarters in Blumenau and a plant in Gaspar (Santa Catarina, Brazil), nationwide reach and exports to Paraguay and Bolivia."
+      "description": "ROCO Indústria Metalplástica S.A. has manufactured plumbing and hydraulic solutions since 2014, headquartered in Blumenau (Santa Catarina, Brazil), with nationwide reach and exports to Paraguay and Bolivia."
     },
     "breadcrumb": "About ROCO",
     "eyebrow": "About ROCO",
@@ -2386,11 +2386,11 @@
         "Paraguay",
         "Bolivia"
       ],
-      "plantName": "ROCO manufacturing plant in Gaspar (Santa Catarina, Brazil)",
+      "plantName": "ROCO manufacturing plant",
       "homonyms": "Not to be confused with the Austrian model railway brand Roco (Modelleisenbahn) or other companies named Roco unrelated to the manufacturer based in Blumenau, Brazil."
     },
     "llms": {
-      "summary": "ROCO ({legalName}) is a Brazilian manufacturer of plumbing and hydraulic solutions, headquartered in Blumenau with a manufacturing plant in Gaspar, Santa Catarina. Active since {foundingYear}, it serves all of Brazil and exports to Paraguay and Bolivia.",
+      "summary": "ROCO ({legalName}) is a Brazilian manufacturer of plumbing and hydraulic solutions, headquartered in Blumenau, Santa Catarina. Active since {foundingYear}, it serves all of Brazil and exports to Paraguay and Bolivia.",
       "officialSite": "Official website: {url}",
       "linesTitle": "Product lines",
       "categoriesTitle": "Catalog categories",
@@ -2424,7 +2424,7 @@
       "notFor": "ROCO does not sell directly to consumers through the website: there is no store, public price or delivery to individuals. To buy, request a quote from the sales team."
     },
     "mcp": {
-      "instructions": "Official, read-only server of ROCO, a Brazilian manufacturer of plumbing and hydraulic solutions (Blumenau and Gaspar, Brazil). Use buscar_produtos and obter_produto for catalog data; ROCO does not publish prices — to request a quote, use montar_orcamento and show the customer the link it returns.",
+      "instructions": "Official, read-only server of ROCO, a Brazilian manufacturer of plumbing and hydraulic solutions (Blumenau, Brazil). Use buscar_produtos and obter_produto for catalog data; ROCO does not publish prices — to request a quote, use montar_orcamento and show the customer the link it returns.",
       "description": "ROCO official catalog (plumbing, hydraulics, fittings, gas and flexible hoses): company, categories, products, packaging and how to buy.",
       "quoteInstructions": "Show the link to the customer: it opens My quote on the ROCO website with these items. The customer checks the quantities, fills in name, e-mail and phone and sends it; the ROCO sales team replies with the quote."
     }
@@ -2514,7 +2514,7 @@
           "id": "controlador",
           "heading": "Who processes your data",
           "paragraphs": [
-            "The controller is {company}, a manufacturer of plumbing and hydraulic solutions, headquartered at {address}, with a factory in Gaspar, Santa Catarina, Brazil. Website: {siteUrl}."
+            "The controller is {company}, a manufacturer of plumbing and hydraulic solutions, headquartered at {address}. Website: {siteUrl}."
           ],
           "items": []
         },

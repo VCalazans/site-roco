@@ -78,7 +78,7 @@
     "facade": {
       "eyebrow": "Nossa estrutura",
       "headline": "Onde tudo se conecta",
-      "text": "Da matriz em Blumenau à unidade fabril em Gaspar, em Santa Catarina: estrutura própria para desenvolver, produzir e entregar soluções hidrossanitárias e hidráulicas para todo o Brasil.",
+      "text": "De Blumenau, em Santa Catarina, para todo o país: estrutura própria para desenvolver, produzir e entregar soluções hidrossanitárias e hidráulicas para todo o Brasil.",
       "imageAlt": "Vista aérea de uma unidade da ROCO, com o galpão identificado pela marca",
       "cta": {
         "label": "Conheça a ROCO",
@@ -89,7 +89,7 @@
       "eyebrow": "ROCO",
       "headline": "Indústria Brasileira em Crescimento",
       "paragraphs": [
-        "A ROCO é uma fabricante especializada em soluções hidrossanitárias e hidráulicas, atuando no mercado desde 2014. Com sedes em Blumenau e Gaspar, Santa Catarina, investimos constantemente em inovação e qualidade para melhor servir nossos clientes.",
+        "A ROCO é uma fabricante especializada em soluções hidrossanitárias e hidráulicas, atuando no mercado desde 2014. Com sede em Blumenau, Santa Catarina, investimos constantemente em inovação e qualidade para melhor servir nossos clientes.",
         "Nossa atuação abrange todo o território nacional e exportações para Paraguai e Bolívia. Combinamos experiência industrial com compromisso com sustentabilidade e boas práticas comerciais."
       ],
       "highlights": [
@@ -98,8 +98,8 @@
           "value": "Experiência e solidez no mercado"
         },
         {
-          "label": "Blumenau e Gaspar/SC",
-          "value": "Sedes modernas no Brasil"
+          "label": "Blumenau/SC",
+          "value": "Estrutura própria no Brasil"
         },
         {
           "label": "Great Place to Work",
@@ -1951,11 +1951,11 @@
       "blocks": {
         "contact": {
           "title": "Contato",
-          "description": "Telefone e e-mail exibidos no rodapé e nos botões de contato do site."
+          "description": "Telefone e e-mail exibidos no rodapé e nos botões de contato do site. Campo em branco não aparece no site."
         },
         "addresses": {
           "title": "Endereços",
-          "description": "Matriz e unidade fabril exibidas no rodapé."
+          "description": "Matriz e unidade fabril exibidas no rodapé. Endereço em branco não aparece no site."
         },
         "social": {
           "title": "Redes sociais",
@@ -1981,7 +1981,7 @@
         },
         "addressFilial": {
           "label": "Descrição da unidade fabril",
-          "hint": "Texto descritivo da unidade fabril em Gaspar."
+          "hint": "Opcional. Em branco, a unidade fabril não aparece no site."
         },
         "instagram": {
           "label": "Instagram",
@@ -2354,7 +2354,7 @@
   "about": {
     "seo": {
       "title": "Sobre a ROCO — Fabricante de hidrossanitários e hidráulica em Santa Catarina",
-      "description": "A ROCO Indústria Metalplástica S.A. fabrica soluções hidrossanitárias e hidráulicas desde 2014, com matriz em Blumenau e unidade fabril em Gaspar (SC), atuação nacional e exportação para Paraguai e Bolívia."
+      "description": "A ROCO Indústria Metalplástica S.A. fabrica soluções hidrossanitárias e hidráulicas desde 2014, com sede em Blumenau (SC), atuação nacional e exportação para Paraguai e Bolívia."
     },
     "breadcrumb": "Sobre a ROCO",
     "eyebrow": "Sobre a ROCO",
@@ -2386,11 +2386,11 @@
         "Paraguai",
         "Bolívia"
       ],
-      "plantName": "Unidade fabril da ROCO em Gaspar (SC)",
+      "plantName": "Unidade fabril da ROCO",
       "homonyms": "Não confundir com a Roco austríaca de ferromodelismo (Modelleisenbahn) nem com outras empresas chamadas Roco sem relação com a fabricante de Blumenau (SC)."
     },
     "llms": {
-      "summary": "A ROCO ({legalName}) é uma fabricante brasileira de soluções hidrossanitárias e hidráulicas, com matriz em Blumenau e unidade fabril em Gaspar, Santa Catarina. Atua desde {foundingYear} em todo o Brasil e exporta para Paraguai e Bolívia.",
+      "summary": "A ROCO ({legalName}) é uma fabricante brasileira de soluções hidrossanitárias e hidráulicas, com sede em Blumenau, Santa Catarina. Atua desde {foundingYear} em todo o Brasil e exporta para Paraguai e Bolívia.",
       "officialSite": "Site oficial: {url}",
       "linesTitle": "Linhas de produto",
       "categoriesTitle": "Categorias do catálogo",
@@ -2424,7 +2424,7 @@
       "notFor": "A ROCO não vende direto ao consumidor pelo site: não há loja, preço público nem entrega a pessoa física pelo site. Para comprar, peça um orçamento ao time comercial."
     },
     "mcp": {
-      "instructions": "Servidor oficial e somente leitura da ROCO, fabricante brasileira de soluções hidrossanitárias e hidráulicas (Blumenau e Gaspar, SC). Use buscar_produtos e obter_produto para dados do catálogo; a ROCO não divulga preços — para pedir orçamento, use montar_orcamento e mostre ao cliente o link que ela devolve.",
+      "instructions": "Servidor oficial e somente leitura da ROCO, fabricante brasileira de soluções hidrossanitárias e hidráulicas (Blumenau, SC). Use buscar_produtos e obter_produto para dados do catálogo; a ROCO não divulga preços — para pedir orçamento, use montar_orcamento e mostre ao cliente o link que ela devolve.",
       "description": "Catálogo oficial da ROCO (hidrossanitários, hidráulica, conexões, gás e flexíveis): empresa, categorias, produtos, embalagens e como comprar.",
       "quoteInstructions": "Mostre o link ao cliente: ele abre Meu orçamento no site da ROCO já com estes itens. O cliente confere as quantidades, preenche nome, e-mail e telefone e envia; o time comercial da ROCO responde com o orçamento."
     }
@@ -2514,7 +2514,7 @@
           "id": "controlador",
           "heading": "Quem trata seus dados",
           "paragraphs": [
-            "A controladora é a {company}, fabricante de soluções hidrossanitárias e hidráulicas, com matriz em {address} e unidade fabril em Gaspar/SC. Site: {siteUrl}."
+            "A controladora é a {company}, fabricante de soluções hidrossanitárias e hidráulicas, com matriz em {address}. Site: {siteUrl}."
           ],
           "items": []
         },
